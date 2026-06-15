@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import ProfileDropdown from "@/components/auth/ProfileDropdown";
+import { useAuth } from "@/components/auth/AuthContext";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -13,6 +15,7 @@ const navItems = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl">
@@ -31,6 +34,15 @@ export default function Navbar() {
           <Link href="/cart" className="rounded-full border border-slate-200 px-4 py-2 text-sm text-slate-700 transition hover:bg-slate-50">
             Cart
           </Link>
+          <div className="hidden md:block">
+            {user ? (
+              <ProfileDropdown />
+            ) : (
+              <Link href="/login" className="rounded-full border border-slate-200 px-4 py-2 text-sm text-slate-700 transition hover:bg-slate-50">
+                Login
+              </Link>
+            )}
+          </div>
           <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu">
             <span className="block h-0.5 w-6 rounded-full bg-slate-900"></span>
             <span className="mt-1 block h-0.5 w-6 rounded-full bg-slate-900"></span>

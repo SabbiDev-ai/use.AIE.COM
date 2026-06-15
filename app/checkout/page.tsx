@@ -1,11 +1,15 @@
+"use client";
+
 import SectionHeading from "@/components/SectionHeading";
+import AuthGuard from "@/components/auth/AuthGuard";
 
 export default function CheckoutPage() {
   return (
-    <main className="px-4 pb-20 pt-8 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.1fr_0.85fr]">
-        <section className="space-y-6 rounded-[2rem] bg-white p-8 shadow-sm">
-          <SectionHeading title="Checkout" subtitle="Review your order." />
+    <AuthGuard>
+      <main className="px-4 pb-20 pt-8 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.1fr_0.85fr]">
+          <section className="space-y-6 rounded-[2rem] bg-white p-8 shadow-sm">
+            <SectionHeading title="Checkout" subtitle="Review your order." />
           <div className="space-y-4">
             <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
               <p className="font-semibold">No billing data yet</p>
@@ -29,7 +33,8 @@ export default function CheckoutPage() {
             </div>
           </div>
         </aside>
-      </div>
-    </main>
+        </div>
+      </main>
+    </AuthGuard>
   );
 }
